@@ -71,33 +71,3 @@ func TestFahrenheitToCelsius(t *testing.T){
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-\
-
-
-
-
-
