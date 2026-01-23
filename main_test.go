@@ -76,8 +76,8 @@ func TestAverage(t * testing.T){
 		wantErr bool
 	}{
 		{"normal data", []float64{2, 4, 6}, 4, false},
-		{"single element"}, []float64{5}, 5, false},
-		{"empty slice"}, []float64{}, 0, true},
+		{"single element", []float64{5}, 5, false},
+		{"empty slice", []float64{}, 0, true},
 	}
 
 	for _, tt := range tests {
@@ -89,7 +89,7 @@ func TestAverage(t * testing.T){
 			}
 		}else{
 			if err != nil{
-			 t.Errorf("%s: expected error, got nil", tt.name, err)
+			 t.Errorf("%s: expected error, %v", tt.name, err)
 			}else if got != tt.want {
 				t.Errorf("%s: got %v, want %v", tt.name, got, tt.want)
 			}
@@ -132,7 +132,7 @@ func TestFindMinMax(t *testing.T){
 			}
 
 		}
-		}
+		
 	}
 
 
@@ -155,18 +155,28 @@ func TestFilterPositive(t *testing.T){
 		got := FilterPositive(tt.input)
 		
 		if len(got) != len(tt.want){
-			t.Errorf{"%s: got %v, want %v", tt.name, got, tt.want)
+			t.Errorf("%s: got %v, want %v", tt.name, got, tt.want)
 			continue
 		}
 
-		if i := range got{
-			if got[i] != tt.want[i] {
+		for i, v := range got{
+			if v != tt.want[i] {
 				t.Errorf("%s: got %v, want %v", tt.name, got, tt.want)
 				break
 			}
 		}
 	}
 }
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -5,23 +5,23 @@ import "fmt"
 const AbsoluteZeroC float64 = -273.15
 const AbsoluteZeroF float64 = -459.67
 
-func CelsiusToFahrenheit(c float64)(float64, error) {
+func CelsiusToFahrenheit(c float64) (float64, error) {
 	if c < AbsoluteZeroC {
 		return 0, fmt.Errorf("temperature below absolute zero")
 	}
-	return (c * 9/5) + 32, nil
+	return (c * 9 / 5) + 32, nil
 }
 
-func FahrenheitToCelsius(f float64)(float64, error) {
+func FahrenheitToCelsius(f float64) (float64, error) {
 	if f < AbsoluteZeroF {
 		return 0, fmt.Errorf("temperature below absolute zero")
 	}
-	return(f - 32) * 5/9, nil
+	return (f - 32) * 5 / 9, nil
 }
 
 //P2
 
-func Average(numbers []float64) (float64, error){
+func Average(numbers []float64) (float64, error) {
 	if len(numbers) == 0 {
 		return 0, fmt.Errorf("cannot calculate average of empty slice")
 	}
@@ -34,16 +34,15 @@ func Average(numbers []float64) (float64, error){
 	return sum / float64(len(numbers)), nil
 }
 
-
-func FindMinMax(numbers []int) (min int, max int, err error){
+func FindMinMax(numbers []int) (min int, max int, err error) {
 	if len(numbers) == 0 {
 		return 0, 0, fmt.Errorf("cannot find min/max of empty slice")
 	}
 
 	min = numbers[0]
-	max = numbers [0]
+	max = numbers[0]
 
-	for _, n := range numbers [1:] {
+	for _, n := range numbers[1:] {
 		if n < min {
 			min = n
 		}
@@ -54,58 +53,74 @@ func FindMinMax(numbers []int) (min int, max int, err error){
 	return min, max, nil
 }
 
-func FilterPositive(number []int) []int{
+func FilterPositive(number []int) []int {
 	result := []int{}
 
 	for _, n := range number {
-		if n > 0{
+		if n > 0 {
 			result = append(result, n)
 		}
 	}
 	return result
 }
-/////////////////////////////////////////////////////////////////////////////
 
+/////////////////////////////////////////////////////////////////////////////
 
 func main() {
 
-	c := -300.00
-	f := 20.0
+	celsiusTemps := []float64{0, 25, 100, -10, 37.5}
 
-	c2f, err := CelsiusToFahrenheit(c)
-	if err != nil {
-		fmt.Println("Error: ", err)
-	}else{
-		fmt.Println(c, " celsius is ", c2f, " fahrenheit.")
+	fmt.Println("Temperature Conversions: ")
+	for _, c := range celsiusTemps {
+		f, err := CelsiusToFahrenheit(c)
+		if err != nil {
+			fmt.Println("Error: ", err)
+			continue
+		}
+		fmt.Printf("%.2f C = %.2f F\n", c, f)
 	}
 
-	f2c, err := FahrenheitToCelsius(f)
-	if err != nil {
-		fmt.Println("Error: ", err)
-	}else{
-		fmt.Println(f, " fahrenheit is ", f2c, " celsius.")
+	fmt.Println()
+
+	fahrenheitTemps := []float64{32, 68, 212, -40, 98.6}
+
+	fmt.Println("Temperature Conversions: ")
+	for _, f := range fahrenheitTemps {
+		c, err := FahrenheitToCelsius(f)
+		if err != nil {
+			fmt.Println("Error: ", err)
+			continue
+		}
+		fmt.Printf("%.2f F = %.2f C\n", f, c)
 	}
 
+	fmt.Println()
 
+	numbers := []int{-5, 3, 0, -12, 8, 15, -3, 22}
 
-	avg, err := Average([]float64{2.5, 3.5, 4.0})
-	if err != nil{
+	fmt.Println(numbers)
+
+	floatNums := []float64{}
+	for _, n := range numbers {
+		floatNums = append(floatNums, float64(n))
+	}
+
+	//Average
+	avg, err := Average(floatNums)
+	if err != nil {
 		fmt.Println("Average error: ", err)
-	}else{
-		fmt.Println("Average: ", avg)
+	} else {
+		fmt.Printf("Average: %.2f\n", avg)
 	}
 
-
-
-	min, max, err := FindMinMax([]int {5, -2, 9, 1})
+	min, max, err := FindMinMax(numbers)
 	if err != nil {
 		fmt.Println("MinMax error: ", err)
-	}else{
-		fmt.Println("Min: ", min, "Max: ", max)
+	} else {
+		fmt.Printf("Min: %d, Max: %d\n", min, max)
 	}
 
-
-	positives := FilterPositive([]int{-3, 0, 4, 7, -1})
-	fmt.Println("Positive numbers: ", positives)
+	positives := FilterPositive(numbers)
+	fmt.Println("Positive numbers:", positives)
 
 }
