@@ -65,9 +65,108 @@ func TestFahrenheitToCelsius(t *testing.T){
 }
 
 
+// Part 2 ......................................................................
+
+
+func TestAverage(t * testing.T){
+	tests := []struct {
+		name string
+		input []float64
+		want float64
+		wantErr bool
+	}{
+		{"normal data", []float64{2, 4, 6}, 4, false},
+		{"single element"}, []float64{5}, 5, false},
+		{"empty slice"}, []float64{}, 0, true},
+	}
+
+	for _, tt := range tests {
+		got, err := Average(tt.input)
+		
+		if tt.wantErr {
+			if err == nil{
+				t.Errorf("%s: expected error, got nil", tt.name)
+			}
+		}else{
+			if err != nil{
+			 t.Errorf("%s: expected error, got nil", tt.name, err)
+			}else if got != tt.want {
+				t.Errorf("%s: got %v, want %v", tt.name, got, tt.want)
+			}
+		}
+
+	}
 
 
 
+}
+
+
+func TestFindMinMax(t *testing.T){
+	tests := []struct {
+		name string
+		input []int
+		wantMin int
+		wantMax int
+		wantErr bool
+	}{
+		{"normal data", []int{3, 1, 9, -2}, -2, 9, false},
+		{"simple element", []int{5}, 5, 5, false},
+		{"empty slice", []int{}, 0, 0, true},
+	}
+
+
+	for _, tt := range tests{
+		min, max, err := FindMinMax(tt.input)
+	
+		if tt.wantErr{
+			if err == nil{
+				t.Errorf("%s: expected error, got nil", tt.name)
+			}
+		}else{
+			if min != tt.wantMin || max != tt.wantMax{
+				t.Errorf(
+				"%s: got min=%v max%v, want min= %v max=%v",
+				tt.name, min, max, tt.wantMin, tt.wantMax,
+				)
+			}
+
+		}
+		}
+	}
+
+
+}
+
+
+func TestFilterPositive(t *testing.T){
+	tests:= []struct {
+		name string
+		input []int
+		want []int
+	}{
+		{"normal data", []int{-3, 0, 4, 7, -1}, []int{4, 7}},
+		{"all negative", []int{-5, -2, -1}, []int{}},
+		{"single positive", []int {5}, []int{5}},
+		{"empty slice", []int{}, []int{}},
+	}
+
+	for _, tt := range tests {
+		got := FilterPositive(tt.input)
+		
+		if len(got) != len(tt.want){
+			t.Errorf{"%s: got %v, want %v", tt.name, got, tt.want)
+			continue
+		}
+
+		if i := range got{
+			if got[i] != tt.want[i] {
+				t.Errorf("%s: got %v, want %v", tt.name, got, tt.want)
+				break
+			}
+		}
+	}
+}
 
 
 
