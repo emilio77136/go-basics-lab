@@ -16,7 +16,7 @@ func FahrenheitToCelsius(f float64)(float64, error) {
 	if f < AbsoluteZeroF {
 		return 0, fmt.Errorf("temperature below absolute zero")
 	}
-	return(f - 32) * 5/9
+	return(f - 32) * 5/9, nil
 }
 
 
