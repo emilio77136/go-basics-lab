@@ -48,17 +48,17 @@ func TestFahrenheitToCelsius(t *testing.T){
 		{-500, 0, true},
 	}
 
-	for _, tt := range tets {
+	for _, tt := range tests {
 		got, err := FahrenheitToCelsius(tt.input)
 		if tt.wantErr{
 			if err == nil {
-				t.Errorf("FahrenheitToCelsius(%v) expected error, got nil" tt.input)
+				t.Errorf("FahrenheitToCelsius(%v) expected error, got nil", tt.input)
 			}
 		}else{
 			if err != nil{
 				t.Errorf("FahrenheitToCelsius(%v) unexpected error: %v", tt.input, err)
 			}else if got != tt.want{
-				t.Errorf("FahrenheitToCelsius(%v) = %v, want %v", tt.input, got. tt.want)
+				t.Errorf("FahrenheitToCelsius(%v) = %v, want %v", tt.input, got, tt.want)
 			}
 		}
 	}
