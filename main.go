@@ -69,25 +69,25 @@ func FilterPositive(number []int) []int {
 
 // bonus
 
-func  Median(nums []float64)(float64, error){
+func Median(nums []float64) (float64, error) {
 
-	sorted :=make([]float64, len(nums))
+	sorted := make([]float64, len(nums))
 	copy(sorted, nums)
 
 	sort.Float64s(sorted)
-	
+
 	n := len(sorted)
-	mid := n/2
-	
+	mid := n / 2
+
 	if n%2 != 0 {
 		return sorted[mid], nil
 	}
 
-	return (sorted[mid-1] + sorted[mid]) / 2, nil;
+	return (sorted[mid-1] + sorted[mid]) / 2, nil
 
 }
 
-func isValidTemperature(temp float64, unit string) bool{
+func isValidTemperature(temp float64, unit string) bool {
 
 	switch unit {
 	case "C":
@@ -103,7 +103,7 @@ func isValidTemperature(temp float64, unit string) bool{
 /////////////////////////////////////////////////////////////////////////////
 
 func main() {
-// Part 1
+	// Part 1
 	celsiusTemps := []float64{0, 25, 100, -10, 37.5}
 
 	fmt.Println("Temperature Conversions: ")
@@ -131,7 +131,7 @@ func main() {
 	}
 
 	fmt.Println()
-// Part 2
+	// Part 2
 	numbers := []int{-5, 3, 0, -12, 8, 15, -3, 22}
 
 	fmt.Println(numbers)
@@ -140,7 +140,6 @@ func main() {
 	for _, n := range numbers {
 		floatNums = append(floatNums, float64(n))
 	}
-
 
 	avg, err := Average(floatNums)
 	if err != nil {
@@ -159,13 +158,12 @@ func main() {
 	positives := FilterPositive(numbers)
 	fmt.Println("Positive numbers:", positives)
 
-
 	fmt.Println()
-// Bonus
+	// Bonus
 	m, _ := Median([]float64{3, 1, 4, 2})
 	fmt.Println(m)
 
 	println(isValidTemperature(25, "C"))
-	println(isValidTemperature(-500,"F"))
+	println(isValidTemperature(-500, "F"))
 
 }
